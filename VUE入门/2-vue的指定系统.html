@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>vue的指定系统</title>
+    <!--1.导入vue框架的网址-->
+    <!--src用于将外部资源嵌入到当前文档的指定位置，会替换掉当前元素本身-->
+    <!--href用于指定当前文档与外部资源的链接关系（不是嵌入），不会替换当前元素-->
+    <script src="https://unpkg.com/vue@2.7.16/dist/vue.js"></script>
+</head>
+<body>
+<div id="app">
+    <p v-html="msg"></p>        <!-- v-html指令解析渲染带有标签的文本数据 -->
+    <p v-text="msg"></p>     <!-- 不解析标签 -->
+    <img v-bind:src="img_url" v-bind:alt="img_alt">      <!-- v-bind可以控制标签属性(class,id等等)的修改 -->
+
+    <!-- v-for   v-if  -->
+    <ul>
+        <li v-for="i,j in li_list">{{i}},{{j}}</li>    <!-- i是数据,j是下标 -->
+    </ul>
+
+    <p v-if="num > 20">条件成立会显示的内容</p>   <!-- v-if="true"恒成立 -->
+    <p v-else>条件不成立会显示的内容</p>
+
+    <p v-if="age>60">老年</p>
+    <p v-else-if="age>40">中年</p>
+    <p v-else-if="age>18">青年</p>
+    <p v-else></p>
+
+</div>
+</body>
+<script>
+    const app = new Vue({
+        el:'#app',
+        data:{
+            msg:'<h1>我是标题1的p标签</h1>',
+            img_url:"https://img8.bitautoimg.com/usercenter/autoalbum/files/20251023/610/w660_yichecar_202510239146122058861096826.jpg.webp",
+            img_alt:'图片加载中！',
+            li_list:[11,22,33,44,55],
+            num:10,
+            isShow:true,
+            age:35,
+        }
+    })
+</script>
+</html>

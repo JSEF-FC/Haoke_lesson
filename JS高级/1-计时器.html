@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<script>
+    /* 1.开启定时器,setInterval(函数,毫秒) */
+    let time=1
+    let a1 = setInterval(function(){
+        if (time===4){
+            clearInterval(a1)   //清除定时器
+        }
+        time+=1
+        document.write('我是定时器1')
+        // alert('我是定时器')
+    },1000)
+
+
+    let time2 = 1      /* 准备变量 */
+    let a2 = setInterval(function(){
+        if (time2===5){
+            clearInterval(a2)   //清除定时器
+        }
+        time2+=1
+        document.write('我是定时器2')
+        // alert('我是定时器')
+    },1000)
+
+
+    /* 2.通过id值关闭定时器，保存的定时器的id值，1，2 */
+
+</script>
+
+</body>
+</html>

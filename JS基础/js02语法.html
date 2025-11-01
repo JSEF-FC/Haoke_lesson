@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>js的语法</title>
+</head>
+<body>
+<!--if,循环,变量,数据类型,函数-->
+</body>
+<script>
+    /* 1、变量的使用 */
+    let x=10
+    let y=20
+    const id =100
+
+    // var name='fc'    /* 定义变量的另一种方式 */
+    /* print(x) */
+    /* js中输出数据的三种方式 */
+
+    /* alert(id)  /* 警示框：放什么输出什么 */
+    // document.write(x)  /* 网页身体区域的数据输出 */
+    // console.log(y)  /* 调试工具，向浏览器控制台输送信息 */
+
+    // 2.数据类型
+    let str1='hello world'
+    let num1=12
+    let bool1=true  /*首字母必须是小写*/
+    let kong=null  /*python中用的是None*/
+
+    /*对象类型*/
+    let obj1=[1,2,3,4]
+    let obj2={'name':"fc"}
+    //typeof str1 /*判断数据类型*/
+
+    document.write(typeof str1)
+    document.write(typeof num1)
+    document.write(typeof kong)
+
+
+    /* 3.if判断
+    * if(条件){条件成立的代码}
+    *
+    *  */
+    let age=11
+    if(age>=18){
+        document.write('成立')
+    }else{
+        document.write(`不成立，age的值是：${age}`)  /*必须是反引号和$符号*/
+    }
+
+    /*多种情况判断
+    * */
+    let fenshu=88
+    if (fenshu>=90){
+        alert('优秀')
+    }
+    else if(fenshu >= 75){
+    alert('良好')
+    }
+    else if(fenshu>=60){
+        alert('中')
+    }
+    else{
+        alert('不合格')
+    }
+    /*
+    * ==    判断，数据类型可以不一致
+    * ===   判断且数据类型必须一致
+    * */
+    //alert('11'===11)
+
+    /* 等值判断 */
+    let str2 = prompt("请输入你的选择：")
+    switch (str2) {
+        case "A":
+            alert('wrong')
+            break  // 用break避免穿插
+        case "B":
+            alert('wrong')
+            break
+        case "C":
+            alert('Right!')
+            break
+        case "D":
+            alert('wrong!')
+            break
+        default:
+            alert('Please input A,B,C OR D')
+            break
+    }
+
+    /*4.循环
+    while(条件){循环的代码}
+    *for (条件){循环的代码}
+    *for (变量 of 对象类型){循环代码}
+     */
+
+    /* 无限循环 */
+    // while(true){document.write('我是死循环')}
+    let i=1
+    while (i<=3) {
+        document.write('我是死循环'+'<br>')  // <br>是换行的意思
+        i+=1
+    }
+
+    for(let i=1;i<=5;i++)
+    {
+        document.write(i+'<br>')
+    }
+    for (i of [11,22,33,44])
+    {
+        document.write(i+'<br>')
+    }
+    d1={'name':'fc','xx':"xxx"}
+    for (i in d1) // 依次取字典中的key值
+    {
+        document.write(d[i]+'<br>')
+    }
+
+    /* 5.定义函数
+    * function 函数名(){}
+     */
+
+    /*
+    function FW1(x){
+        return x.replace('world','python')
+    }
+    let res=FW1('hello world')
+    alert(res)
+    */
+
+    //匿名函数
+    /*
+    let f2=function(){
+        alert("我是实现按钮功能的函数")
+    }
+    f2()
+    */
+
+</script>
+</html>

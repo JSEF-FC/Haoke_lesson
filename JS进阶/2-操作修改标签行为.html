@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+
+      .a1{
+    font-size:20px;
+    color:red;
+    }
+
+      .c1{
+    font-size:40px;
+    color:black;
+    background-color:grey;
+    }
+
+    </style>
+
+
+</head>
+<body>
+
+<!--1、对标签的文本内容进行修改-->
+<h1 class="a1">11234</h1>
+
+<!--2、对标签属性的值进行修改-->
+<img src="img/1.jpg" alt="">
+
+<!--3、对标签的css样式进行修改-->
+<div class="c1">我是第二个div标签</div>
+
+<script>
+    /* 1、标签内容修改 */
+    let a2 = document.querySelector('.a1')
+    a2.innerHTML = '我是修改后的内容' //获取标签为.a1的文本内容
+
+    /* 2、标签属性修改 */
+    let img1 = document.querySelector('img')
+    img1.src = 'img/2.jpg'
+
+    /* 自定义随机功能的函数 */
+    function randint(a,b){
+        return Math.floor(Math.random()*(b-a+1))+a
+    }
+    let num=randint(1,3)
+    img1.src=`img/${num}.jpg`
+    //单引号和双引号能做的，反引号都可以；反引号格式化输出而单引号不可以
+    document.write('这是随机图片的第'+num+'张')
+
+    /* 3、修改标签样式 */
+    let d2 = document.querySelector('.c1')
+    d2.style.fontSize='30px'
+    d2.style.backgroundColor='pink'
+    d2.style.color='black'
+
+</script>
+
+</body>
+</html>

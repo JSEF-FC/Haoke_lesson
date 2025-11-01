@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>轮播图_vue版本</title>
+    <script src="https://unpkg.com/vue@2.7.16/dist/vue.js"></script>
+</head>
+<body>
+<div id="app" style="text-align: center">
+    <button v-on:click="left">上一张</button>
+    <img v-bind:src="img1[num]" style="height:500px;width:600px">
+    <button v-on:click="right">下一张</button>
+</div>
+</body>
+<script>
+    const app =new Vue({
+        el:"#app",
+        data:{
+            num:0,
+            img1:['../JS高级/img/1.jpg',
+                  '../JS高级/img/2.jpg',
+                  '../JS高级/img/3.jpg']
+        },
+        methods:{
+            left(){
+                this.num-=1
+                if (this.num<0)
+                {this.num=2}
+            },
+            right(){
+                this.num+=1
+                if (this.num>2)
+                {this.num=0}
+            }
+        }
+    })
+
+    /*如果上面的不使用img1[num]，而是直接绑定img1，那需要再增加一段，来更新img1的值
+    *v-bind:src="img1[num]"改为v-bind:src="get_img"
+    *
+    * methods下面再加上：
+    * computed:{          //自动计算属性
+    * get_img(){          //获取图片的函数
+    *     return this.img1[this.num]
+    *   }                 //htmL代码运行就会执行的键值对---->自动调用该函数
+    * }
+    */
+
+</script>
+</body>
+</html>

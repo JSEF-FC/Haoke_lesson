@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<p class="p1">我是段落标签1</p>
+<p id="p2">我是段落标签2</p>
+
+<script>
+    /* 1.getElementsByClassName()
+    * 表示从对应class标签中获取内部元素,document表示从html文档中定位标签的位置
+    * */
+    let p1 = document.getElementsByClassName('p1')
+    let p2 = document.getElementById('p2')
+
+    /* 2.querySelector
+    * 从文档中查找并返回第一个匹配指定 CSS 选择器的元素
+    *  */
+    let p3 = document.querySelector('#p2')
+    let p4 = document.querySelector('.p1')
+    console.log(p1,p2)  //console.log()调试工具，向浏览器窗口发送数据
+    console.log(p3,p4)
+
+
+</script>
+</body>
+</html>

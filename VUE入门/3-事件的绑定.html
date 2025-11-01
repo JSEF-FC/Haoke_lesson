@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>事件的绑定v-on</title>
+    <script src="https://unpkg.com/vue@2.7.16/dist/vue.js"></script>
+</head>
+<body>
+<div id="d1">
+   <!-- 事件监听三要素：事件源 + 事件类型 + 时间所调用的函数 -->
+    <button v-on:click="sub_num">点我减一</button>
+    <p>{{num}}</p>
+    <button v-on:click="add_num">点我加一</button>
+</div>
+
+<script>
+    const app = new Vue({
+        el:"#d1",
+        data:{
+            num:0,
+        },
+        methods:{
+            sub_num(){this.num-=1},  /* Vue框架内使用数据，需要通过this调用数据 */
+            add_num(){this.num+=1}   // 类似于面向对象的类，打点调用
+        }
+    })
+</script>
+
+</body>
+</html>

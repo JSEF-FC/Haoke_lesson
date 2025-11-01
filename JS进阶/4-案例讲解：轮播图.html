@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        div{
+            background-color:skyblue;
+            text-align: center;   /*div内的东西全部居中*/
+        }
+        img{
+            width:500px;
+            height:250px;
+        }
+    </style>
+</head>
+<body>
+<div>
+    <button>上一页</button>
+    <img src="img/2.jpg" alt="">
+    <button>下一页</button>
+</div>
+
+<script>
+  let rel=document.querySelectorAll('button') //获取所有button标签内的内容
+  let image=document.querySelector('img')
+
+  let l1=[
+      'img/1.jpg',
+      'img/2.jpg',
+      'img/3.jpg',
+  ]
+  let num=1
+  rel[0].addEventListener('click',function(){
+      num-=1
+      if (num<0)
+      {
+          num=2
+      }
+      image.src=l1[num]
+  })
+  rel[1].addEventListener('click',function(){
+      num+=1
+      if(num>2)
+      {
+          num=0
+      }
+      image.src=l1[num]
+  })
+
+</script>
+</body>
+</html>

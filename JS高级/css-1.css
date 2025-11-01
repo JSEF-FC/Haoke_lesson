@@ -1,0 +1,18 @@
+.a{
+    height:600px;
+    width:750px;
+    border:2px solid black;
+    margin:auto;
+
+}
+.a .b{
+    height:500px;
+    width:750px;
+    display:block;
+}
+.a .c{
+    height:100px;
+    text-align: center;
+    dispaly:block;
+    background-color:grey;
+}

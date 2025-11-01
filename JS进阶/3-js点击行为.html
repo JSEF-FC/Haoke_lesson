@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .d2{
+            font-size:30px;
+            color:pink;
+        }
+    </style>
+</head>
+<body>
+
+<div class="d2">哈哈哈哈哈哈哈哈哈</div>
+<script>
+    let a=document.querySelector('.d2')
+    /* 对d2标签对象添加点击事件，方式1：标签对象.事件类型 = 匿名函数 */
+    a.onclick=function(){
+       a.style.fontSize='45px'
+       a.style.color='red'
+    }
+    /* ！！！
+    *  注意：方式一同一事件只能绑定一个函数，后面的函数会覆盖掉前面的函数
+    * 方式二不会有这个问题，可以绑定多个函数
+    * ！！！
+    * */
+
+    /* 方式二：addEventListener(事件类型，函数) */
+    a.addEventListener('dblclick',function(){
+       a.style.fontSize='70px'
+       a.style.color='green'
+    })
+
+    a.addEventListener('dblclick',function(){
+        a,style.color='blue'
+        document.write('我是方式二的函数')
+    })
+    /*  */
+
+
+
+
+</script>
+
+</body>
+</html>
